@@ -18,6 +18,7 @@ In the case of users who already have installed packages, the script should prov
 
 ## How to use the script
 Add it to your project in Assets/Editor. It adds a menu entry "Window->DotPackage Manager" which brings up a window like so:
+[[images/MainMenu.png]]
 
 Lets go through the elements in detail:
 ### Package Manifest Directory
@@ -36,14 +37,18 @@ You may leave orphaned files in your project (files that were installed as part 
 You may later try and uninstall the old package, which will probably delete files that are part of the later package - this is a bad idea. You'll probably save confusion later on and avoid problems if you uninstall old packages before you upgrade. (TODO: the script could be extended to remove overwritten files from other manifests - would be relatively easy)
 If it looks like the package installation could overwrite loose files, which are files that exist in your project but don't look like they come from packages installed with this script, you will be warned about this and the files will be listed in the console. You should examine this list carefully before you proceed to install the package.
 The installation process is a bit less smooth than I'd like because packages can contain scripts and these can cause what we call a domain reload when the package contents are imported. This means we lose all the loaded data in this script. This isn't the end of the world, as the necessary data is serialised out to temporary files and can be recovered after the domain reload is complete. It does however mean that in many cases, you will need to press an additional button to complete the package installation after all the imports are done. A dialog will pop up telling you this.
+[[images/AboutToInstall.png]]
 
 Once you hit 'Understood' the Unity Package Installer will appear as though you were just installing a regular package. You can select what files you want, as usual.
+[[images/ImportPackage.png]]
 
 When you hit the import button the package contents will be imported.
 If no scripts were imported and we avoided the domain reload, you should see the following dialog appear (don't worry if it doesn't!):
+[[images/InstallationSuccessful.png]]
 
 Just hit 'Install' and the manifest will be added to the Package Manifest Directory and to version control where used.
 If the script couldn't automatically finish off the package installation process due to importing scripts and having to reload the domain, an additional button will appear in the package manager like so:
+[[images/FinishInstall.png]]
 
 'Finish Package Installation' in the image above will write the package manifest to the Package Manifest Directory and add the manifest to version control where used.
 That should be it - installation done!
